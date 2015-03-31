@@ -86,18 +86,18 @@ Compile o seu projeto uma vez apertando F8. Agora mova o arquivo "basecadastro.d
 
 Agora tudo está configurado para você conseguir conectar-se ao banco de dados. Você precisará declarar um objeto genérico de conexão ao banco de dados, dessa forma: 
 
-`Spartacus.Database.Generic v_database;`
+    Spartacus.Database.Generic v_database;
 
 Essa variável será o objeto de conexão genérico com qualquer banco de dados. Ela é uma classe abstrata. Agora escreva: 
 
-`v_database = new Spartacus.Database.Sqlite("basecadastro.db");`
+    v_database = new Spartacus.Database.Sqlite("basecadastro.db");
 
 A linha acima instancia o objeto de conexão com banco de dados SQLite, sendo que será conectado ao arquivo "basecadastro.db". Tudo numa linha só! :) 
 
 Em seguida, vamos mostrar na tela todos os estados da tabela ESTADOS. Para isso, basta escrever o seguinte: 
 
-`foreach (System.Data.DataRow r in v_database.Query("select * from estados", null).Rows)`
-        `Console.WriteLine("{0} {1} {2}", r[0].ToString(), r[1].ToString(), r[2].ToString());`
+    foreach (System.Data.DataRow r in v_database.Query("select * from estados", null).Rows)
+        Console.WriteLine("{0} {1} {2}", r[0].ToString(), r[1].ToString(), r[2].ToString());
 
 Vamos entender cada pedacinho desse trecho de código. 
 
@@ -109,12 +109,10 @@ Vamos entender cada pedacinho desse trecho de código.
 
 O código completo é esse: 
 
-`Spartacus.Database.Generic v_database;`
-
-`v_database = new Spartacus.Database.Sqlite("basecadastro.db");`
-
-`foreach (System.Data.DataRow r in v_database.Query("select * from estados", null).Rows)`
-        `Console.WriteLine("{0} {1} {2}", r[0].ToString(), r[1].ToString(), r[2].ToString());`
+    Spartacus.Database.Generic v_database;
+    v_database = new Spartacus.Database.Sqlite("basecadastro.db");
+    foreach (System.Data.DataRow r in v_database.Query("select * from estados", null).Rows)
+        Console.WriteLine("{0} {1} {2}", r[0].ToString(), r[1].ToString(), r[2].ToString());
 
 Se você está usando o Visual Studio, precisa acrescentar o comando `Console.ReadKey()` no final. 
 
