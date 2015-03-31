@@ -2,7 +2,7 @@ Uma coisa interessante que dá pra fazer com a biblioteca Spartacus é acessar d
 
 Nesse artigo, vamos continuar com o desenvolvimento da agenda, porém como o nosso objetivo é um aprendizado o mais multi-plataforma possível, vamos demonstrar como conectar-se a um banco de dados Access usando a Spartacus. 
 
-Note que este exemplo funciona apenas no Windows. Quem utiliza Linux, precisará continuar com a conexão SQLite, demonstrada no [artigo anterior](https://github.com/wind39/spartacus/wiki/1)-Spartacus.Database:-SQLite-(introdu%C3%A7%C3%A3o-ao-namespace)). 
+Note que este exemplo funciona apenas no Windows. Quem utiliza Linux, precisará continuar com a conexão SQLite, demonstrada no artigo anterior. 
 
 Também estou assumindo que você leu o artigo anterior, e sabe como referenciar a Spartacus no seu projeto. Lembre-se de utilizar sempre a versão mais recente, que pode ser encontrada na [minha página](http://williamivanski.com.br/spartacus.html). 
 
