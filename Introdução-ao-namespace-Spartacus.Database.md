@@ -42,7 +42,7 @@ Você pode utilizar o MonoDevelop (se estiver usando Linux) ou o Visual C# Expre
 
 Eu estarei utilizando o MonoDevelop. Criei um projeto novo chamado "Exemplo01" em uma solução nova chamada "ExemplosSpartacus", conforme imagem abaixo. 
 
-![](http://artigos.65133.x6.nabble.com/file/n4/imagem01.png;cid=1426885184517-249)
+![](http://williamivanski.com.br/spartacus/ex01/imagem01.png)
 
 
 ###4) Referencie a biblioteca Spartacus no seu projeto
@@ -51,13 +51,13 @@ Agora você precisa incluir a biblioteca Spartacus no seu programa. No MonoDevel
 
 Clique na aba ".Net Assembly" e navegue pelas pastas para encontrar onde você descompactou o arquivo zip da Spartacus. Procure o arquivo "Spartacus.dll", clique para selecionar, clique em "Add" para adicionar e clique em OK. 
 
-![](http://artigos.65133.x6.nabble.com/file/n4/imagem02.png;cid=1426885184517-249)
+![](http://williamivanski.com.br/spartacus/ex01/imagem02.png)
 
 O procedimento é análogo se você estiver usando o Visual C# Express ou Visual Studio. 
 
 Se você conseguiu vincular corretamente, seu projeto deverá estar assim: 
 
-![](http://artigos.65133.x6.nabble.com/file/n4/imagem03.png;cid=1426885184517-249)
+![](http://williamivanski.com.br/spartacus/ex01/imagem03.png)
 
 **Importante**: Se você está utilizando Linux, você precisará instalar o SQLite. Para Debian e derivados, basta fazer o seguinte comando como root: 
 
@@ -72,14 +72,14 @@ Clique com o botão direito do mouse na pasta "References" do seu projeto. Cliqu
 
 Se você conseguiu vincular corretamente, seu projeto deverá estar assim: 
 
-![](http://artigos.65133.x6.nabble.com/file/n4/imagem05.png;cid=1426885184517-249)
+![](http://williamivanski.com.br/spartacus/ex01/imagem05.png)
 
 
 ###6) Mova o arquivo "basecadastro.db" para dentro da pasta "bin/Debug"
 
 Compile o seu projeto uma vez apertando F8. Agora mova o arquivo "basecadastro.db" que você baixou lá no passo 2 para dentro da pasta bin/Debug do seu projeto. Essa pasta contém o arquivo executável do seu projeto, o arquivo Spartacus.dll e todas as dependências da Spartacus. Deve ficar como na imagem: 
 
-![](http://artigos.65133.x6.nabble.com/file/n4/imagem04.png;cid=1426885184517-249)
+![](http://williamivanski.com.br/spartacus/ex01/imagem04.png)
 
 
 ###7) Programe em C# !
@@ -120,7 +120,7 @@ Se você está usando o Visual Studio, precisa acrescentar o comando `Console.Re
 
 Ao clicar no botão "Play" do MonoDevelop ou apertar F5, o programa utiliza a Spartacus para se conectar com o banco SQLite que está no arquivo "basecadastro.db", executar a consulta que lista todos os dados da tabela ESTADOS, e imprime esses dados no console. Veja a saída abaixo. 
 
-![](http://artigos.65133.x6.nabble.com/file/n4/imagem06.png;cid=1426885184517-249)
+![](http://williamivanski.com.br/spartacus/ex01/imagem06.png)
 
 Note como, em poucas linhas de código, você conseguiu fazer uma tarefa complexa de se conectar num banco SQLite, listar e imprimir dados contidos nesse banco. Com a Spartacus, essa tarefa ficou simples, você conseguiu fazer em poucas linhas. 
 
