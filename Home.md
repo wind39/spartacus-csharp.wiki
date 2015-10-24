@@ -7,3 +7,5 @@ Spartacus contains three modules:
 * **Spartacus.Reporting**: PDF report engine, able to render PDF reports from a XML file defining the layout of the report, together with the data extracted by Spartacus.Database.
 
 * **Spartacus.Utils**: Miscelaneous classes, to: 1) read from and write to CSV, XLS, XLSX and DBF files, with no need of third party applications or libraries; 2) deal with criptography of files and strings; 3) easy file explorer.
+
+Spartacus is tested on Windows/.NET and Linux/Mono. Spartacus reportedly works flawlessly on Mac OS X too, through Mono.
