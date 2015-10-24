@@ -1,6 +1,6 @@
-**Spartacus.Database** is able to connect to the most known RDBMS systems. Following are the instructions to connect to each supported RDBMS.
+**Spartacus.Database** is able to connect to the most known RDBMS systems. Following are some instructions to connect to each supported RDBMS.
 
-## 1. Databases Hosted By Standalone RDBMS Servers
+## 1. Databases hosted by standalone RDBMS servers
 
 ### 1.1. Firebird
 
@@ -55,4 +55,20 @@ Now you can:
 
 ```C#
 Spartacus.Database.Generic v_database = new Spartacus.Database.Oracle("127.0.0.1", "1521", "xe", "system", "password");
+```
+
+## 2. Embedded databases
+
+### 2.1. SQLite
+
+Spartacus uses [Mono SQLiteClient](http://www.mono-project.com/docs/database-access/providers/sqlite/) to handle SQLite connections. SQLite databases are usually .DB files. You have to deal with file permissions in your own operating system. To connect to a SQLite file, first you will need to do the following steps (if you are on OS X, this steps are not necessary, since SQLite is included in the operating system):
+
+1. Go to https://github.com/wind39/spartacus/tree/master/Spartacus/lib/sqlite and download the SQLite native library, according to your operating system and architecture;
+2. Extract it in the same folder as your EXE will be, or in your `bin` folder if your project is an ASP.NET website;
+3. Include `.:bin` in your `LD_LIBRARY_PATH`.
+
+Now you can:
+
+```C#
+Spartacus.Database.Generic v_database = new Spartacus.Database.SQlite("example.db");
 ```
