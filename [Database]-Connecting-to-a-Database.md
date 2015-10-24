@@ -1,6 +1,8 @@
 **Spartacus.Database** is able to connect to the most known RDBMS systems. Following are the instructions to connect to each supported RDBMS.
 
-### Firebird
+# 1. Databases Hosted By Standalone RDBMS Servers
+
+### 1.1. Firebird
 
 Spartacus uses [Firebird .NET Provider](http://www.firebirdsql.org/en/net-provider/) to connect to Firebird servers. Firebird databases are usually .FDB or .GDB files. You have to deal with file permissions for the Firebird server, in your own operating system. To connect to a Firebird database:
 
@@ -8,7 +10,7 @@ Spartacus uses [Firebird .NET Provider](http://www.firebirdsql.org/en/net-provid
 Spartacus.Database.Generic v_database = new Spartacus.Database.Firebird("127.0.0.1", "3051", "/work/example.fdb", "sysdba", "masterkey");
 ```
 
-### MySQL
+### 1.2. MySQL
 
 Spartacus uses [MySQL Connector/Net](http://dev.mysql.com/downloads/connector/net/) to connect to MySQL servers. To connect to a MySQL database:
 
@@ -16,7 +18,7 @@ Spartacus uses [MySQL Connector/Net](http://dev.mysql.com/downloads/connector/ne
 Spartacus.Database.Generic v_database = new Spartacus.Database.Mysql("127.0.0.1", "3306", "testdb", "root", "password");
 ```
 
-### PostgreSQL
+### 1.3. PostgreSQL
 
 Spartacus uses [Npgsql](https://github.com/npgsql/npgsql) to connect to PostgreSQL servers. To connect to a PostgreSQL database:
 
@@ -24,7 +26,7 @@ Spartacus uses [Npgsql](https://github.com/npgsql/npgsql) to connect to PostgreS
 Spartacus.Database.Generic v_database = new Spartacus.Database.Postgresql("127.0.0.1", "5432", "testdb", "postgres", "password");
 ```
 
-### Microsoft SQL Server
+### 1.4. Microsoft SQL Server
 
 Spartacus uses [Mono SQLClient](http://www.mono-project.com/docs/database-access/providers/sqlclient/) to connect to MSSQL Servers. To connect to a MSSQL database:
 
@@ -38,4 +40,18 @@ By defaul, Spartacus enables MSSQL Integrated Security. If you want to disable i
 
 ```C#
 Spartacus.Database.Generic v_database = new Spartacus.Database.SqlServer("localhost", "1433", "testdb", "dba", "password", false);
+```
+
+### 1.5. Oracle
+
+Spartacus uses [Mono OracleClient](http://www.mono-project.com/docs/database-access/providers/oracle/) to connect to Oracle servers. To connect to an Oracle database, first you will need to do the following steps:
+
+1. Go to https://github.com/wind39/spartacus/tree/master/Spartacus/lib/oracleinstantclient and download the Oracle Instant Client, according to your operating system and architecture;
+2. Extract it in the same folder as your EXE will be, or in your `bin` folder if your project is an ASP.NET website;
+3. Create a link from `libclntsh.so.11` (`libclntsh.dylib.11.1` if you are on OS X) to `libclntsh.so` (`libclntsh.dylib` if you are on OS X).
+
+Now you can:
+
+```C#
+Spartacus.Database.Generic v_database = new Spartacus.Database.Oracle("127.0.0.1", "1521", "xe", "system", "password");
 ```
