@@ -72,3 +72,36 @@ Now you can:
 ```C#
 Spartacus.Database.Generic v_database = new Spartacus.Database.SQlite("example.db");
 ```
+
+### 2.2. Firebird Embedded
+
+Spartacus uses [Firebird .NET Provider](http://www.firebirdsql.org/en/net-provider/) to handle Firebird connections. Firebird databases are usually .FDB or .GDB files. You have to deal with file permissions in your own operating system. To connect to a Firebird file, first you will need to do the following steps:
+
+1. Go to https://github.com/wind39/spartacus/tree/master/Spartacus/lib/firebird and download the Firebird native embedded library, according to your operating system and architecture;
+2. Extract it in the same folder as your EXE will be, or in your `bin` folder if your project is an ASP.NET website;
+3. Include `.:bin` in your `LD_LIBRARY_PATH`.
+
+Please note that on Linux, Firebird classic or superclassic server need to be installed, otherwise this type of connection does not work. Also, on OS X it still does not work.
+
+Now you can:
+
+```C#
+Spartacus.Database.Generic v_database = new Spartacus.Database.FirebirdEmbed("example.fdb", "sysdba", "masterkey");
+```
+
+## 3. In-Memory databases
+
+SQLite provides a way to embed an entire database on your application RAM. Of course, once your program starts, your database is empty, and when your program stops, all data is lost. Also, you can't lose your connection, because once you connect again, the in-memory database is recreated. Despite its limitations, this kind of connection is useful for many applications, such as in-memory database caches.
+
+To connect to an in-memory database, first you will need to do the following steps (if you are on OS X, this steps are not necessary, since SQLite is included in the operating system):
+
+1. Go to https://github.com/wind39/spartacus/tree/master/Spartacus/lib/sqlite and download the SQLite native library, according to your operating system and architecture;
+2. Extract it in the same folder as your EXE will be, or in your `bin` folder if your project is an ASP.NET website;
+3. Include `.:bin` in your `LD_LIBRARY_PATH`.
+
+Now you can:
+
+```C#
+Spartacus.Database.Generic v_database = new Spartacus.Database.Memory();
+v_database.Open();
+```
