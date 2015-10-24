@@ -1,6 +1,6 @@
 **Spartacus.Database** is able to connect to the most known RDBMS systems. Following are the instructions to connect to each supported RDBMS.
 
-# 1. Databases Hosted By Standalone RDBMS Servers
+## 1. Databases Hosted By Standalone RDBMS Servers
 
 ### 1.1. Firebird
 
@@ -48,7 +48,8 @@ Spartacus uses [Mono OracleClient](http://www.mono-project.com/docs/database-acc
 
 1. Go to https://github.com/wind39/spartacus/tree/master/Spartacus/lib/oracleinstantclient and download the Oracle Instant Client, according to your operating system and architecture;
 2. Extract it in the same folder as your EXE will be, or in your `bin` folder if your project is an ASP.NET website;
-3. Create a link from `libclntsh.so.11` (`libclntsh.dylib.11.1` if you are on OS X) to `libclntsh.so` (`libclntsh.dylib` if you are on OS X).
+3. Create a link from `libclntsh.so.11` (`libclntsh.dylib.11.1` if you are on OS X) to `libclntsh.so` (`libclntsh.dylib` if you are on OS X);
+4. Include `.:bin` in your `LD_LIBRARY_PATH` (`DYLD_LIBRARY_PATH` if you are on OS X).
 
 Now you can:
 
