@@ -1,5 +1,19 @@
 **Spartacus.Database** is able to connect to the most known RDBMS systems. Following are some instructions to connect to each supported RDBMS.
 
+* **1. Databases hosted by standalone RDBMS servers**
+* 1.1. Firebird
+* 1.2. MySQL
+* 1.3. PostgreSQL
+* 1.4. Microsoft SQL Server
+* 1.5. Oracle
+* **2. Embedded databases**
+* 2.1. SQLite
+* 2.2. Firebird Embedded
+* **3. In-Memory databases**
+* **4. Databases configured to be accessed through ODBC or OleDB**
+* 4.1. ODBC
+* 4.2. OleDB
+
 ## 1. Databases hosted by standalone RDBMS servers
 
 ### 1.1. Firebird
@@ -105,3 +119,23 @@ Now you can:
 Spartacus.Database.Generic v_database = new Spartacus.Database.Memory();
 v_database.Open();
 ```
+
+## 4. Databases configured to be accessed through ODBC or OleDB
+
+### 4.1. ODBC
+
+Spartacus uses native .NET/Mono `System.Data` to connect to ODBC. You have to deal with ODBC configuration for each RDBMS and database, in your own operating system. Once configured, to connect to a database managed by ODBC:
+
+```C#
+Spartacus.Database.Generic v_database = new Spartacus.Database.Odbc("datasourcename", "user", "password");
+```
+
+### 4.2. OleDB
+
+Spartacus uses native .NET/Mono `System.Data` to connect to OleDB. You have to deal with OleDB configuration for each RDBMS and database. Currently, OleDB works only on Windows. Once configured, to connect to a database managed by OleDB:
+
+```C#
+Spartacus.Database.Generic v_database = new Spartacus.Database.Oledb("provider", "127.0.0.1", "port", "service", "user", "password");
+```
+
+`provider` is be the name of the RDBMS. If provider is `Oracle` or `Access`, Spartacus handles the connection string properly. Otherwise, Spartacus uses a generic connection string.
