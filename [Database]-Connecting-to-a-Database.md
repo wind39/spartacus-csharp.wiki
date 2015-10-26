@@ -84,7 +84,7 @@ Spartacus uses [Mono SQLiteClient](http://www.mono-project.com/docs/database-acc
 Now you can:
 
 ```C#
-Spartacus.Database.Generic v_database = new Spartacus.Database.SQlite("example.db");
+Spartacus.Database.Generic v_database = new Spartacus.Database.Sqlite("example.db");
 ```
 
 ### 2.2. Firebird Embedded
