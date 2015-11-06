@@ -8,8 +8,8 @@
 * 1.5. Oracle
 * **2. Embedded databases**
 * 2.1. SQLite
-* 2.2. Firebird Embedded
 * **3. In-Memory databases**
+* 3.1. SQLite
 * **4. Databases configured to be accessed through ODBC or OleDB**
 * 4.1. ODBC
 * 4.2. OleDB
@@ -87,23 +87,10 @@ Now you can:
 Spartacus.Database.Generic v_database = new Spartacus.Database.Sqlite("example.db");
 ```
 
-### 2.2. Firebird Embedded
-
-Spartacus uses [Firebird .NET Provider](http://www.firebirdsql.org/en/net-provider/) to handle Firebird connections. Firebird databases are usually .FDB or .GDB files. You have to deal with file permissions in your own operating system. To connect to a Firebird file, first you will need to do the following steps:
-
-1. Go to https://github.com/wind39/spartacus/tree/master/Spartacus/lib/firebird and download the Firebird native embedded library, according to your operating system and architecture;
-2. Put it in the same folder as your EXE will be, or in your `bin` folder if your project is an ASP.NET website;
-3. Include `.:bin` in your `LD_LIBRARY_PATH`.
-
-Please note that on Linux, Firebird classic or superclassic server need to be installed, otherwise this type of connection does not work. Also, on OS X it still does not work.
-
-Now you can:
-
-```C#
-Spartacus.Database.Generic v_database = new Spartacus.Database.FirebirdEmbed("example.fdb", "sysdba", "masterkey");
-```
 
 ## 3. In-Memory databases
+
+### 3.1. SQLite
 
 SQLite provides a way to embed an entire database on your application RAM. Of course, once your program starts, your database is empty, and when your program stops, all data is lost. Also, you can't lose your connection, because once you connect again, the in-memory database is recreated. Despite its limitations, this kind of connection is useful for many applications, such as in-memory database caches.
 
