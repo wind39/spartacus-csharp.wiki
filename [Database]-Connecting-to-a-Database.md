@@ -58,14 +58,7 @@ Spartacus.Database.Generic v_database = new Spartacus.Database.SqlServer("localh
 
 ### 1.5. Oracle
 
-Spartacus uses [Mono OracleClient](http://www.mono-project.com/docs/database-access/providers/oracle/) to connect to Oracle servers. To connect to an Oracle database, first you will need to do the following steps:
-
-1. Go to https://github.com/wind39/spartacus/tree/master/Spartacus/lib/oracleinstantclient and download the Oracle Instant Client, according to your operating system and architecture;
-2. Extract it in the same folder as your EXE will be, or in your `bin` folder if your project is an ASP.NET website;
-3. Create a link from `libclntsh.so.11` (`libclntsh.dylib.11.1` if you are on OS X) to `libclntsh.so` (`libclntsh.dylib` if you are on OS X);
-4. Include `.:bin` in your `LD_LIBRARY_PATH` (`DYLD_LIBRARY_PATH` if you are on OS X).
-
-Now you can:
+Spartacus uses [Oracle ODP.NET Managed Driver](https://www.nuget.org/packages/Oracle.ManagedDataAccess/) to connect to Oracle servers. To connect to an Oracle database:
 
 ```C#
 Spartacus.Database.Generic v_database = new Spartacus.Database.Oracle("127.0.0.1", "1521", "xe", "system", "password");
