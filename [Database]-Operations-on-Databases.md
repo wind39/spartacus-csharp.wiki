@@ -34,7 +34,56 @@ v_database.Execute("insert into example (field1, field2) values (4, 'GitHub')");
 Useful when you need to select a single value from your database.
 
 ```C#
-string v_count;
-v_count = v_database.ExecuteScalar("select count(*) from example");
+string v_count = v_database.ExecuteScalar("select count(*) from example");
 Console.WriteLine("Table example has {0} rows.", int.Parse(v_count));
+```
+
+### 1.3. Query
+
+Query returns a *System.Data.DataTable* object containing all the data returned by the RDBMS for the specified SQL query.
+
+```C#
+System.Data.DataTable v_table = v_database.Query("select * from example", "EXAMPLE");
+```
+
+*System.Data.DataTable* can be used in many ways, as we will see in the next section.
+
+
+## 2. System.Data.DataTable
+
+*System.Data.DataTable* is composed by one or more *System.Data.DataRow* and one or more *System.Data.DataColumn*. Following are some examples on how to iterate through its elements.
+
+```C#
+System.Data.DataTable v_table = v_database.Query("select * from example", "EXAMPLE");
+
+foreach(System.Data.DataRow r in v_table.Rows)
+{
+    foreach(System.Data.DataColumn c in v_table.Columns)
+        Console.Write(r[c].ToString() + "|");
+    Console.WriteLine();
+}
+
+for (int i = 0; i < v_table.Rows.Count; i++)
+{
+    for (int j = 0; j < v_table.Columns.Count; j++)
+        Console.Write(v_table.Rows[i][j].ToString() + "|");
+    Console.WriteLine();
+}
+```
+
+*System.Data.DataTable* can be used to directly feed grids on Windows Forms and ASP.NET:
+
+```C#
+// Windows Forms
+System.Windows.Forms.DataGridView v_grid;
+...
+v_grid.DataSource = v_table;
+```
+
+```C#
+// ASP.NET
+System.Web.UI.WebControls.GridView v_grid;
+...
+v_grid.DataSource = v_table;
+v_grid.DataBind();
 ```
