@@ -9,17 +9,32 @@
 
 ## 1. Basic Operations
 
-We are assuming you know how to connect to a database using Spartacus (if not, check this [wiki page](https://github.com/wind39/spartacus/wiki/%5BDatabase%5D-Connecting-to-a-Database)). Supposing you are connecting to a PostgreSQL database, you can perform the following operations.
+We are assuming you know how to connect to a database using Spartacus (if not, check this [wiki page](https://github.com/wind39/spartacus/wiki/%5BDatabase%5D-Connecting-to-a-Database)). Supposing you are connecting to a PostgreSQL database:
+
+```C#
+Spartacus.Database.Generic v_database = new Spartacus.Database.Postgresql("127.0.0.1", "5432", "testdb", "postgres", "password");
+```
+
+You can perform the following operations.
 
 ### 1.1. Execute
 
 Executes operations that alter structure or data on your database. For example: *create table*, *alter table*, *drop table*, *create index*, *drop index*, *insert*, *update*, *delete* and many others, according to the RDBMS technology.
 
 ```C#
-Spartacus.Database.Generic v_database = new Spartacus.Database.Postgresql("127.0.0.1", "5432", "testdb", "postgres", "password");
 v_database.Execute("create table example (field1 integer, field2 character varying)");
 v_database.Execute("insert into example (field1, field2) values (1, 'William')");
 v_database.Execute("insert into example (field1, field2) values (2, 'Ivanski')");
 v_database.Execute("insert into example (field1, field2) values (3, 'Spartacus')");
 v_database.Execute("insert into example (field1, field2) values (4, 'GitHub')");
+```
+
+### 1.2. ExecuteScalar
+
+Useful when you need to select a single value from your database.
+
+```C#
+string v_count;
+v_count = v_database.ExecuteScalar("select count(*) from example");
+Console.WriteLine("Table example has {0} rows.", int.Parse(v_count));
 ```
