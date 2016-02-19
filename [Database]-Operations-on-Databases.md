@@ -91,7 +91,7 @@ v_grid.DataBind();
 ## 3. Reusing Connections
 
 If you are performing many sequential operations on your database, you may need to keep the connection alive with your database, to increase performance. Note that this is not recommended in web applications.
-To reuse a connection, simply call **Open()** after you instantiated your database object. After all operations, call *Close()*.
+To reuse a connection, simply call **Open()** after you instantiated your database object. After all operations, call **Close()**.
 
 ```C#
 Spartacus.Database.Generic v_database = new Spartacus.Database.Postgresql("127.0.0.1", "5432", "testdb", "postgres", "password");
