@@ -8,6 +8,7 @@
 * 1.5. Oracle
 * **2. Embedded databases**
 * 2.1. SQLite
+* 2.2. Microsoft Access
 * **3. In-Memory databases**
 * 3.1. SQLite
 * **4. Databases configured to be accessed through ODBC or OleDB**
@@ -80,6 +81,20 @@ Now you can:
 
 ```C#
 Spartacus.Database.Generic v_database = new Spartacus.Database.Sqlite("example.db");
+```
+
+
+### 2.2. Microsoft Access
+
+Spartacus uses [UCanAccess](http://ucanaccess.sourceforge.net/site.html) and [IKVM.NET](http://www.ikvm.net/) to handle Microsoft Access connections. Note that this works regardless of the operating system and does not require Microsoft Office to be installed. Microsoft Access databases are usually .MDB or .ACCDB files. You have to deal with file permissions in your own operating system. To connect to a Microsoft Access file, first you will need to do the following steps:
+
+1. Go to https://github.com/wind39/spartacus/tree/master/Spartacus/lib/access and download all .DLL files;
+2. Put them in the same folder as your EXE will be, or in your `bin` folder if your project is an ASP.NET website.
+
+Now you can:
+
+```C#
+Spartacus.Database.Generic v_database = new Spartacus.Database.Access("example.mdb");
 ```
 
 
