@@ -14,6 +14,8 @@
 * 4.1. ODBC
 * 4.2. OleDB
 
+Please note that in order to use Spartacus, you need to reference Spartacus.dll as well as packages *System.Data* and *System.Xml* in your C# project.
+
 ## 1. Databases hosted by standalone RDBMS servers
 
 ### 1.1. Firebird
