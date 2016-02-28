@@ -2,7 +2,7 @@ Spartacus is a C# library I have been developing since 2008. It started as a hob
 
 Spartacus contains three modules:
 
-* **Spartacus.Database**: Encapsulations to access many different RDBMS in a similar, simplified way. Examples of supported RDBMS: Firebird, PostgreSQL, MySQL, SQLite, Oracle, SQL Server and many others through ODBC and OleDB.
+* **Spartacus.Database**: Encapsulations to access many different RDBMS in a similar, simplified way. Examples of supported RDBMS: Firebird, PostgreSQL, MySQL, SQLite, Oracle, SQL Server, Microsoft Access and many others through ODBC and OleDB.
 
 * **Spartacus.Reporting**: PDF report engine, able to render PDF reports from a XML file defining the layout of the report, together with the data extracted by Spartacus.Database.
 
