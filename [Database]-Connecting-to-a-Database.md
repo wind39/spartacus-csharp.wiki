@@ -51,8 +51,6 @@ Spartacus uses [Mono SQLClient](http://www.mono-project.com/docs/database-access
 Spartacus.Database.Generic v_database = new Spartacus.Database.SqlServer("localhost", "1433", "testdb", "dba", "password");
 ```
 
-Note that you can't connect to an IP address, only to a host name. If your MS SQL Server is hosted on another machine, you need to pass the machine's network name on the connection. If you are using Linux, you will need to edit `/etc/hosts`.
-
 By defaul, Spartacus enables MSSQL Integrated Security. If you want to disable it, you must connect this way:
 
 ```C#
