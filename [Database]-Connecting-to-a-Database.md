@@ -9,6 +9,8 @@
 * **2. Embedded databases**
 * 2.1. SQLite
 * 2.2. Microsoft Access
+* 2.3. Firebird Embedded
+* 2.4. Microsoft SQL Server Compact Edition
 * **3. In-Memory databases**
 * 3.1. SQLite
 * **4. Databases configured to be accessed through ODBC or OleDB**
@@ -93,6 +95,34 @@ Now you can:
 
 ```C#
 Spartacus.Database.Generic v_database = new Spartacus.Database.Access("example.mdb");
+```
+
+
+### 2.3. Firebird Embedded
+
+Spartacus uses [Firebird .NET Provider](http://www.firebirdsql.org/en/net-provider/) to handle Firebird Embedded connections. Note that this works only on Microsoft Windows. Firebird Embedded databases are usually .FDB or .GDB files. You have to deal with file permissions in your own operating system. To connect to a Firebird Embedded file, first you will need to do the following steps:
+
+1. Go to https://github.com/wind39/spartacus/tree/master/Spartacus/lib/fbembed/windows_x86 and download all .DLL files;
+2. Put them in the same folder as your EXE will be, or in your `bin` folder if your project is an ASP.NET website.
+
+Now you can:
+
+```C#
+Spartacus.Database.Generic v_database = new Spartacus.Database.FbEmbed("example.fdb");
+```
+
+
+### 2.4. Microsoft SQL Server Compact Edition
+
+Spartacus uses [SQLCE .NET Provider](https://www.nuget.org/packages/Microsoft.SqlServer.Compact/) to handle SQL Compact connections. Note that this works only on Microsoft Windows. SQL Compact databases are usually .SDF files. You have to deal with file permissions in your own operating system. To connect to a SQL Compact file, first you will need to do the following steps:
+
+1. Go to https://github.com/wind39/spartacus/tree/master/Spartacus/lib/sqlce/windows_x86 and download all .DLL files;
+2. Put them in the same folder as your EXE will be, or in your `bin` folder if your project is an ASP.NET website.
+
+Now you can:
+
+```C#
+Spartacus.Database.Generic v_database = new Spartacus.Database.Sqlce("example.fdb");
 ```
 
 
