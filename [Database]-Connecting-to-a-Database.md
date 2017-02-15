@@ -122,7 +122,7 @@ Spartacus uses [SQLCE .NET Provider](https://www.nuget.org/packages/Microsoft.Sq
 Now you can:
 
 ```C#
-Spartacus.Database.Generic v_database = new Spartacus.Database.Sqlce("example.fdb");
+Spartacus.Database.Generic v_database = new Spartacus.Database.Sqlce("example.sdf");
 ```
 
 
